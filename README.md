@@ -163,9 +163,9 @@ starting after CI passes, and `release: bin/rails db:migrate` in the release log
 **Promote to production (slide 12)**
 
 ```powershell
-heroku pg:backups:capture -a <yourname>-ci-demo-prod
+heroku pg:backups:capture -a frankzhao-ci-demo-prod
 gh pr create --base main --head test --title "Release: display name" --body "Promotion PR"
 # CI runs again → approve → merge → production auto-deploys
-heroku releases -a <yourname>-ci-demo-prod
-heroku releases:rollback -a <yourname>-ci-demo-prod   # only if something goes wrong
+heroku releases -a frankzhao-ci-demo-prod
+heroku releases:rollback -a frankzhao-ci-demo-prod   # only if something goes wrong
 ```

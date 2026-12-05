@@ -13,6 +13,6 @@ class BookTest < ActiveSupport::TestCase
 
   test "display name includes the author" do
     book = Book.new(title: "Clean Code", author: "Robert C. Martin")
-    assert_equal "Clean Code by Robert C. Martin", book.display_name
+    assert_equal "Clean Code, by Robert C. Martin", book.display_name
   end
 end
