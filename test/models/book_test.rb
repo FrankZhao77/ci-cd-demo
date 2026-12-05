@@ -10,4 +10,10 @@ class BookTest < ActiveSupport::TestCase
     assert_not book.valid?
     assert_includes book.errors[:title], "can't be blank"
   end
+
+  test "display name includes the author" do
+    book = Book.new(title: "Clean Code", author: "Robert C. Martin")
+    assert_equal "Clean Code, by Robert C. Martin", book.display_name
+  end
+  
 end
