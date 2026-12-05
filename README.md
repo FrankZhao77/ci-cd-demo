@@ -71,10 +71,10 @@ Pick unique app names, for example `<yourname>-ci-demo-staging` and `<yourname>-
 
 ```powershell
 heroku login
-heroku create <yourname>-ci-demo-staging --remote staging
-heroku create <yourname>-ci-demo-prod    --remote production
-heroku addons:create heroku-postgresql:essential-0 -a <yourname>-ci-demo-staging
-heroku addons:create heroku-postgresql:essential-0 -a <yourname>-ci-demo-prod
+heroku create frankzhao-ci-demo-staging --remote staging
+heroku create frankzhao-ci-demo-prod    --remote production
+heroku addons:create heroku-postgresql:essential-0 -a frankzhao-ci-demo-staging
+heroku addons:create heroku-postgresql:essential-0 -a frankzhao-ci-demo-prod
 ```
 
 (If `essential-0` is no longer offered, use the cheapest plan in `heroku addons:plans heroku-postgresql`.)
@@ -83,8 +83,8 @@ Give each app the Rails master key. It's in `config/master.key`, which is **not*
 Don't paste it into chat or a screenshot, and blur it if it appears on screen while recording.
 
 ```powershell
-heroku config:set RAILS_MASTER_KEY=$(Get-Content config/master.key) -a <yourname>-ci-demo-staging
-heroku config:set RAILS_MASTER_KEY=$(Get-Content config/master.key) -a <yourname>-ci-demo-prod
+heroku config:set RAILS_MASTER_KEY=$(Get-Content config/master.key) -a frankzhao-ci-demo-staging
+heroku config:set RAILS_MASTER_KEY=$(Get-Content config/master.key) -a frankzhao-ci-demo-prod
 ```
 
 Connect GitHub and turn on auto-deploys (Heroku dashboard, for each app → **Deploy** tab):
