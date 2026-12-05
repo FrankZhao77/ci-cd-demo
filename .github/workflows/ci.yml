@@ -88,7 +88,7 @@ jobs:
         run: bin/rails db:test:prepare test
 
       - name: Save coverage for the coverage job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-unit
           path: coverage/.resultset.json
@@ -127,14 +127,14 @@ jobs:
         run: bin/rails db:test:prepare test:system
 
       - name: Save coverage for the coverage job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-system
           path: coverage/.resultset.json
           include-hidden-files: true
 
       - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots
@@ -164,7 +164,7 @@ jobs:
         run: bundle exec rake coverage:merge
 
       - name: Upload combined coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
