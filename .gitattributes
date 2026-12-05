@@ -1,0 +1,5 @@
+# Keep Unix line endings so bin/* scripts run on GitHub's Linux runners and on Heroku.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jpg binary
